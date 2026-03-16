@@ -234,8 +234,8 @@ describe("tool.edit", () => {
       await Instance.provide({
         directory: tmp.path,
         fn: async () => {
-          // Read first
-          FileTime.read(ctx.sessionID, filepath)
+          // Read first (async after effectification, must await)
+          await FileTime.read(ctx.sessionID, filepath)
 
           // Wait a bit to ensure different timestamps
           await new Promise((resolve) => setTimeout(resolve, 100))
