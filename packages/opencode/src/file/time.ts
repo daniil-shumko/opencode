@@ -70,8 +70,7 @@ export class FileTimeService extends ServiceMap.Service<FileTimeService, FileTim
 // Legacy facade — callers don't need to change
 export namespace FileTime {
   export function read(sessionID: string, file: string) {
-    // Fire-and-forget — callers never await this
-    runPromiseInstance(FileTimeService.use((s) => s.read(sessionID, file)))
+    return runPromiseInstance(FileTimeService.use((s) => s.read(sessionID, file)))
   }
 
   export function get(sessionID: string, file: string) {

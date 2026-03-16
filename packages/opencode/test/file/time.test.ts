@@ -23,7 +23,7 @@ describe("file/time", () => {
           const before = await FileTime.get(sessionID, filepath)
           expect(before).toBeUndefined()
 
-          FileTime.read(sessionID, filepath)
+          await FileTime.read(sessionID, filepath)
           await Bun.sleep(10)
 
           const after = await FileTime.get(sessionID, filepath)
@@ -41,8 +41,8 @@ describe("file/time", () => {
       await Instance.provide({
         directory: tmp.path,
         fn: async () => {
-          FileTime.read("session1", filepath)
-          FileTime.read("session2", filepath)
+          await FileTime.read("session1", filepath)
+          await FileTime.read("session2", filepath)
           await Bun.sleep(10)
 
           const time1 = await FileTime.get("session1", filepath)
@@ -62,13 +62,13 @@ describe("file/time", () => {
       await Instance.provide({
         directory: tmp.path,
         fn: async () => {
-          FileTime.read(sessionID, filepath)
+          await FileTime.read(sessionID, filepath)
           await Bun.sleep(10)
           const first = await FileTime.get(sessionID, filepath)
 
           await Bun.sleep(10)
 
-          FileTime.read(sessionID, filepath)
+          await FileTime.read(sessionID, filepath)
           await Bun.sleep(10)
           const second = await FileTime.get(sessionID, filepath)
 
@@ -87,7 +87,7 @@ describe("file/time", () => {
       await Instance.provide({
         directory: tmp.path,
         fn: async () => {
-          FileTime.read(sessionID, filepath)
+          await FileTime.read(sessionID, filepath)
           await Bun.sleep(10)
           await FileTime.assert(sessionID, filepath)
         },
@@ -115,7 +115,7 @@ describe("file/time", () => {
       await Instance.provide({
         directory: tmp.path,
         fn: async () => {
-          FileTime.read(sessionID, filepath)
+          await FileTime.read(sessionID, filepath)
           await Bun.sleep(100)
           await fs.writeFile(filepath, "modified content", "utf-8")
           await expect(FileTime.assert(sessionID, filepath)).rejects.toThrow("modified since it was last read")
@@ -131,7 +131,7 @@ describe("file/time", () => {
       await Instance.provide({
         directory: tmp.path,
         fn: async () => {
-          FileTime.read(sessionID, filepath)
+          await FileTime.read(sessionID, filepath)
           await Bun.sleep(100)
           await fs.writeFile(filepath, "modified", "utf-8")
 
@@ -268,7 +268,7 @@ describe("file/time", () => {
       await Instance.provide({
         directory: tmp.path,
         fn: async () => {
-          FileTime.read(sessionID, filepath)
+          await FileTime.read(sessionID, filepath)
           await Bun.sleep(10)
 
           const stats = Filesystem.stat(filepath)
@@ -288,7 +288,7 @@ describe("file/time", () => {
       await Instance.provide({
         directory: tmp.path,
         fn: async () => {
-          FileTime.read(sessionID, filepath)
+          await FileTime.read(sessionID, filepath)
           await Bun.sleep(10)
 
           const originalStat = Filesystem.stat(filepath)
